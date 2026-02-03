@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter from Chiku 🐻💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ffb6c1,#ffc0cb);
+  overflow:hidden;
+  font-family:'Great Vibes', cursive;
+}
+.heart{
+  position:absolute;
+  color:red;
+  font-size:25px;
+  animation:float 6s linear infinite;
+  opacity:0.8;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+.container{
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+.cover{
+  width:200px;
+  cursor:pointer;
+  transition: transform 0.6s;
+}
+.teddy{
+  width:150px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%) scale(0);
+  transition: transform 0.8s ease-out;
+}
+.message{
+  display:none;
+  margin-top:20px;
+  font-size:24px;
+  color:#800000;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="https://i.ibb.co/0j3pytM/envelope.png" class="cover" id="cover" alt="envelope">
+  <img src="https://i.ibb.co/7QpKsCX/teddy.png" class="teddy" id="teddy" alt="teddy">
+  <div class="message" id="message">Love You Chiku 🫶🏼❤️</div>
+</div>
+
+<script>
+// Floating hearts
+setInterval(()=>{
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='❤️';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(20+Math.random()*20)+'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+
+// Click on cover to reveal teddy + message
+document.getElementById('cover').addEventListener('click', ()=>{
+  const cover = document.getElementById('cover');
+  const teddy = document.getElementById('teddy');
+  const message = document.getElementById('message');
+
+  cover.style.transform='rotateY(180deg) scale(0)';
+  setTimeout(()=>{
+    teddy.style.transform='translate(-50%, -50%) scale(1) rotate(0deg)';
+    message.style.display='block';
+  },600);
+});
+</script>
+
+</body>
+</html>
